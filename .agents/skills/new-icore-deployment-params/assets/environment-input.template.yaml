@@ -1,0 +1,38 @@
+# Fill known values; leave unknown values as null. Do not put passwords or secret values here.
+# The agent will check this file and ask about anything needed for the selected environment.
+
+environment:
+  instance_name: null       # Example: icbr0pr
+  shared_prefix: null       # Example: icbr0
+  operator_name: null       # Example: icesppr
+  include_stage: null       # true or false
+  stage_instance_name: null # Required only if include_stage is true
+
+azure:
+  subscription_id: null
+  subscription_name: null
+  tenant_id: null
+  location: null            # Azure location code, for example brazilsouth
+  backup_storage_location: null # Azure region for the SQL backup storage account
+
+machines:
+  start_with_default_list: null # true to start with the standard 15 machines
+  add: []                  # List requested extra hostnames, for example: [icxxxpr-db03]
+  remove: []               # List default hostnames to omit
+  explicit_list: []        # Fill only if start_with_default_list is false
+  overrides: []            # List hostname and any different VM size, zone, IP, disks, or role settings
+
+network:
+  local_network_gateway_address_prefix: null # VPN remote CIDR: 10.201.XXX.0/24; replace XXX with the customer octet
+  stage_network_plan: null # Required only if include_stage is true
+
+identity:
+  keyvault_admins_object_id: null
+  aks_admins_object_id: null
+  aks_readers_object_id: null
+  aks_admins_group_name: null
+  aks_readers_group_name: null
+  deployer_principal_id: null
+  other_object_ids: {}     # Jenkins, ESO, ArgoCD, and AKS groups if applicable
+
+notes: null                # State any exception to standard AKS, Redis, or backup vault setup here

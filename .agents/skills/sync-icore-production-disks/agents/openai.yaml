@@ -1,0 +1,4 @@
+interface:
+  display_name: "iCore Production Disk Drift"
+  short_description: "Audit Azure disks and review production config diffs"
+  default_prompt: "Use $sync-icore-production-disks to audit iCore production disk configuration against Azure MCP and show each environment's diff before applying changes."
