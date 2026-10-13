@@ -1,0 +1,27 @@
+.agents/skills/sync-icore-production-disks/SKILL.md
+  s_7deae836e86167::t_29dad37041302c 1-44
+.agents/skills/sync-icore-production-disks/agents/openai.yaml
+  s_7deae836e86167::t_3a605a5ed3d58c 1-4
+.agents/skills/sync-icore-production-disks/references/disk-layout.md
+  s_7deae836e86167::t_c0bf247da12c79 1-36
+README.md
+  s_7deae836e86167::t_a6a777942268ec 1-16
+USAGE.md
+  s_7deae836e86167::t_279ddb5ee7c51e 1-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a0887c54c34bc89ee683e5aead09e5b4f4c0440e",
+  "prompts": {},
+  "sessions": {
+    "s_7deae836e86167": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1343b-01c2-7fa2-9a2b-f5e00986e9fd",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Uroš Opaka <uros.opaka@comtradegaming.com>"
+    }
+  }
+}
