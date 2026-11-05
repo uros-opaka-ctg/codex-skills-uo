@@ -1,0 +1,33 @@
+.agents/skills/sync-icore-network-definition/SKILL.md
+  s_d88257b4e6a324::t_256655f851c59f 1-61
+.agents/skills/sync-icore-network-definition/agents/openai.yaml
+  s_d88257b4e6a324::t_bd5beba8e37308 1-4
+.agents/skills/sync-icore-network-definition/assets/targets.example.yaml
+  s_d88257b4e6a324::t_defc938f166729 1-17
+.agents/skills/sync-icore-network-definition/references/azure-mcp.md
+  s_d88257b4e6a324::t_7f4b830a38b27d 1-79
+.agents/skills/sync-icore-network-definition/references/comparison.md
+  s_d88257b4e6a324::t_fe8701bad1345e 1-61
+README.md
+  s_d88257b4e6a324::t_4c653bf68c9e70 9
+USAGE.md
+  s_d88257b4e6a324::t_3dc05893eeaed2 11,70-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "0.8.3",
+  "client_id": "ctg-provenance",
+  "client_version": "0.8.3",
+  "base_commit_sha": "4fc73360d98e7772cc091bcec07ec28f71f32fc0",
+  "prompts": {},
+  "sessions": {
+    "s_d88257b4e6a324": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a6cd-cfbc-7353-b1e0-cf79a257e383",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Uroš Opaka <uros.opaka@comtradegaming.com>"
+    }
+  }
+}
