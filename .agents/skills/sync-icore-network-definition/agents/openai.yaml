@@ -1,0 +1,4 @@
+interface:
+  display_name: "iCore Network Definition Drift"
+  short_description: "Audit YAML network settings with Azure MCP"
+  default_prompt: "Use $sync-icore-network-definition to compare every declared NetworkDefinition YAML section with Azure MCP, report drift first, and let me select fixes for this run."

@@ -1,0 +1,17 @@
+# Copy outside the skill folder and fill one entry per environment.
+# These example identifiers must be replaced before an audit.
+targets:
+  - tenant_id: 'TENANT-GUID'
+    subscription_id: 'SUBSCRIPTION-GUID'
+    resource_group: 'RESOURCE-GROUP-NAME'
+    yaml_path: 'C:\GIT\ctg-infra-environment-configurations\NetworkDefinition\ENV_NetworkDefinition.yaml'
+    # Optional; normally resolved from the file and verified resource identities:
+    # environment_prefix: 'ENV'
+    # query_context_resource_id: '/subscriptions/SUBSCRIPTION-GUID/resourceGroups/RESOURCE-GROUP-NAME/providers/Microsoft.Compute/virtualMachines/EXISTING-VM'
+    # resource_mappings: {}
+    # exclusions:
+    #   - path: 'YAML.PATH.OR.RESOURCE-ID'
+    #     reason: 'Explicit reason supplied by the user'
+
+# Fixed workflow defaults: all declared sections, report first, choose fixes each run.
+# Add another target entry for a batch. No automatic or scheduled execution.

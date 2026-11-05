@@ -6,6 +6,7 @@ Central repository for personal Codex skills. Master files live in `.agents/skil
 |---|---|
 | `new-icore-deployment-params` | BR0-based input and parameter generation in two passes |
 | `sync-icore-production-disks` | Azure MCP production disk drift audits with per-environment diff approval |
+| `sync-icore-network-definition` | Azure MCP audit of every declared network YAML section, then selected drift fixes |
 
 See [USAGE.md](USAGE.md) for copy-and-paste starter prompts and step-by-step usage.
 

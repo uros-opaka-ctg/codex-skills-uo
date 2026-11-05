@@ -8,6 +8,7 @@ Replace `ABC` with your actual customer folder. The skill will ask for environme
 |---|---|
 | Prepare input and Bicep parameters for a new iCore environment | `$new-icore-deployment-params` |
 | Compare production database/archive disk settings with Azure | `$sync-icore-production-disks` |
+| Compare all declared NetworkDefinition YAML settings with Azure | `$sync-icore-network-definition` |
 
 ## New iCore deployment parameters
 
@@ -65,6 +66,40 @@ Apply only the BAH diff you just showed. Then show the MAN diff before editing i
 Each environment needs approval for its exact diff. The skill asks about temporary disks and uncertain role/mount mappings, verifies the file and Azure values before editing, and checks the resulting PowerShell. It changes local configuration files; Azure resource changes require a separate request.
 
 [Full skill instructions](.agents/skills/sync-icore-production-disks/SKILL.md)
+
+## Network definition drift
+
+Uses Azure MCP and checks every declared section: VNet/subnets, internal frontends, VM IPs, VPN, public gateways/load balancers, outbound IPs, and populated CDN or other sections. Unavailable evidence is reported as unverified. Each run reports drift first; you choose the exact fixes and whether to update YAML or Azure afterward.
+
+Provide four values per environment: **tenant ID, subscription ID, resource group name, and full YAML path**. Environment prefix, resource mappings, exclusions with reasons, additional dependency scopes, and an existing VM resource ID for query context are optional when discovery needs help.
+
+### Audit one environment
+
+```text
+$sync-icore-network-definition
+Tenant ID: cce7ce0d-e25b-4cb2-9670-c988f321b18c
+Subscription ID: f429fb79-498a-49aa-b765-61c6656c63df
+Resource group: icarppr-rg-malaysiawest
+YAML: C:\GIT\ctg-infra-environment-configurations\NetworkDefinition\icarppr_NetworkDefinition.yaml
+Check every declared section through MCP. Report drift first; do not change anything.
+```
+
+### Audit several environments
+
+Copy [the targets manifest example](.agents/skills/sync-icore-network-definition/assets/targets.example.yaml) to your own input file, replace the example values, and add one target per environment. The manifest can be reused on later runs; Azure values are retrieved again each time.
+
+```text
+$sync-icore-network-definition
+Audit every target in C:\tmp\network-audit-targets.yaml using MCP.
+Check all declared sections and report drift and unverified fields for every target.
+I will choose fixes after reviewing the report.
+```
+
+For a folder-wide audit, provide the NetworkDefinition directory and the resource-group mapping for its files. The skill asks about missing or ambiguous mappings instead of guessing. It creates no schedule unless requested.
+
+After a report, select entries and direction, for example: "Prepare the YAML diff for the missing dbz3 subnet and db03 IPs in icarppr only; leave the other entries unchanged." Review that concrete diff before approving application. Azure changes need an explicit resource change plan and approval; read-only MCP access cannot execute them.
+
+[Full skill instructions](.agents/skills/sync-icore-network-definition/SKILL.md)
 
 ## Where to maintain the skills
 
