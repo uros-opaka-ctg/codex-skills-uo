@@ -1,0 +1,29 @@
+.agents/skills/new-icore-deployment-params/SKILL.md
+  s_d51f5fb92ecf0f::t_a3a79a02f2704f 8,19-22,24-27,30,34,39
+  s_d51f5fb92ecf0f::t_4e8a8d9ade59d7 15-18,37
+  s_d51f5fb92ecf0f::t_c618dd0821f1d4 3,23
+.agents/skills/new-icore-deployment-params/assets/environment-input.template.yaml
+  s_d51f5fb92ecf0f::t_a3a79a02f2704f 4,6-8
+  s_d51f5fb92ecf0f::t_c618dd0821f1d4 5
+USAGE.md
+  s_d51f5fb92ecf0f::t_c618dd0821f1d4 15
+  s_d51f5fb92ecf0f::t_4e8a8d9ade59d7 37-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "0.8.4",
+  "client_id": "ctg-provenance",
+  "client_version": "0.8.4",
+  "base_commit_sha": "80129a9ba3bb480333d96d4f43a3af9cf6caecfe",
+  "prompts": {},
+  "sessions": {
+    "s_d51f5fb92ecf0f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e3f9-9438-7330-8fc4-145ac14eefd9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Uroš Opaka <uros.opaka@comtradegaming.com>"
+    }
+  }
+}
