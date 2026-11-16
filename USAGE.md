@@ -12,7 +12,7 @@ Replace `ABC` with your actual customer folder. The skill will ask for environme
 
 ## New iCore deployment parameters
 
-Uses the current BR0 examples in `C:\GIT\ctg-infra-azure-bicep`. It works in two passes.
+Uses the current BR0 examples in `C:\GIT\ctg-infra-azure-bicep`. First, the skill asks "New tenant or existing tenant?", and asks for a full output folder path such as `C:\GIT\ctg-infra-azure-bicep\iCore\TST`. It reuses answers already supplied and waits for your further instructions for the selected type before creating environment files. It then works in two passes.
 
 ### Start by creating the input file
 
@@ -33,6 +33,8 @@ Validate the input, ask about missing values and confirm the final machine inven
 ```
 
 The chosen folder receives `<instance>_params_bootstrap.json` and `<instance>_params_full.json`. The skill runs its local validator and reports any remaining placeholders or deployment blockers. Deploying Azure resources requires a separate request.
+
+Parameter generation is offline: local templates, supplied inputs, and local checks only. Azure MCP queries and other live Azure checks run only when you explicitly request them.
 
 [Full skill instructions](.agents/skills/new-icore-deployment-params/SKILL.md)
 

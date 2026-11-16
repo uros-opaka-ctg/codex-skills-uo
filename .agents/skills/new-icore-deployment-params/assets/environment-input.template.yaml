@@ -1,6 +1,11 @@
 # Fill known values; leave unknown values as null. Do not put passwords or secret values here.
 # The agent will check this file and ask about anything needed for the selected environment.
 
+deployment:
+  type: null               # new_tenant or existing_tenant
+  output_directory: null   # Full path, for example: 'C:\GIT\ctg-infra-azure-bicep\iCore\TST'
+  instructions: null       # User instructions for the selected type; none only if explicitly confirmed
+
 environment:
   instance_name: null       # Example: icbr0pr
   shared_prefix: null       # Example: icbr0

@@ -1,29 +1,42 @@
 ---
 name: new-icore-deployment-params
-description: Interview the user and create bootstrap and full Azure Bicep JSON parameter files for a new iCore customer environment, using the BR0 files as structural examples. Use when preparing new production or stage environment parameters; deployment scripts and Azure deployment are separate tasks.
+description: Interview the user and create bootstrap and full Azure Bicep JSON parameter files for a new iCore customer environment in a new or existing Azure tenant, using the BR0 files as structural examples. Use when preparing new production or stage environment parameters; deployment scripts and Azure deployment are separate tasks.
 ---
 
 # New iCore deployment parameters
 
-Create parameter files in two passes. The first pass creates an environment folder and a YAML input file for the user to fill. The second pass begins only after the user says the file is populated; then validate it, ask targeted follow-up questions, and generate the parameter files. Read the current BR0 source files before generating:
+Start by establishing the deployment type, full output path, and the user's instructions for that type. Then create parameter files in two passes. The first pass creates an environment folder and a YAML input file for the user to fill. The second pass begins only after the user says the file is populated; then validate it, ask targeted follow-up questions, and generate the parameter files. Read the current BR0 source files before generating:
 
 - `C:\GIT\ctg-infra-azure-bicep\iCore\BR0\icbr0pr_params_bootstrap.json`
 - `C:\GIT\ctg-infra-azure-bicep\iCore\BR0\icbr0pr_params_full.json`
 
 Read [BR0 field guide](references/br0-field-guide.md) for the source's actual structure and known exceptions. Do not substitute the older SEB/SYS template or the separate `new-env-params-generator` skill without the user's direction. Keep this skill focused on parameter files; the user will supply requirements for other files later.
 
+## Offline workflow
+
+Generate and validate parameter files using local repository files and user-supplied inputs. Skip Azure MCP queries, other cloud lookups, and Azure CLI or PowerShell calls to Azure unless the user explicitly requests live checks. Do not query subscriptions, tenants, Entra objects, policy assignments, resource inventory, or best-practice tools as prerequisites for this skill. Check supplied values locally; ask for missing information or use explicit draft placeholders when authorized. Report Azure compatibility and resource existence as unverified unless the user requests a separate live check.
+
+## Start: select deployment type and output path
+
+Ask the user:
+
+1. **New tenant or existing tenant?** Offer exactly two options: **new tenant** (`new_tenant`) or **existing tenant** (`existing_tenant`). This choice describes the Azure tenant, not whether the environment already exists.
+2. **What is the full output folder path?** For example: `C:\GIT\ctg-infra-azure-bicep\iCore\TST`. Require a full absolute directory path rather than a folder name or relative subfolder.
+
+Reuse explicit answers already supplied in the request or input file, and ask only for missing or ambiguous values. Do not infer the deployment type from an environment name or an existing directory. Ask for the user's further instructions for the selected deployment type and wait for their reply before creating or modifying environment files. Reuse instructions already supplied; an explicit answer that there are no additional instructions is sufficient. The user will define the requirements for each type; do not invent differences between them.
+
 ## First pass: create the input file
 
-Ask the user for the environment folder name or relative subfolder under `C:\GIT\ctg-infra-azure-bicep`. Resolve the destination and confirm it is inside that repository. If the folder already exists, inspect it and ask before replacing any existing input file. Create the folder and copy [environment-input.template.yaml](assets/environment-input.template.yaml) into it as `environment-input.yaml`. Do not create parameter files in this pass. Tell the user the input file path and wait for the user to say it is populated.
+Resolve the full output path supplied by the user and confirm it is inside `C:\GIT\ctg-infra-azure-bicep`. If the folder already exists, inspect it and ask before replacing any existing input file. Create the folder and copy [environment-input.template.yaml](assets/environment-input.template.yaml) into it as `environment-input.yaml`. Fill `deployment.type`, `deployment.output_directory`, and `deployment.instructions` from the confirmed answers, using `none` for instructions only when the user explicitly says there are none. Prefill other facts explicitly supplied by the user. Do not create parameter files in this pass. Tell the user the input file path and wait for the user to say it is populated.
 
 ## Second pass: review the input and generate
 
-Read `environment-input.yaml` from the chosen folder. Treat `null` and empty strings as missing; do not treat a comment or example as an answer. Reuse supplied facts and ask only for missing or ambiguous values in small groups. Always establish:
+Read `environment-input.yaml` from the chosen folder. Check the deployment type, full output path, and deployment-specific instructions first, including when resuming from an older input file without the `deployment` section. If any are missing or ambiguous, complete the initial questions and wait for the user's answers before proceeding. Apply the user's instructions for the selected type to the common workflow below. Treat `null` and empty strings as missing; do not treat a comment or example as an answer. Reuse supplied facts and ask only for missing or ambiguous values in small groups. Always establish:
 
 1. Environment instance name (for example `icbr0pr`), operator name (for example `icesppr`), and the customer or short shared name (for example `icbr0`). Confirm which name applies to shared resources and which applies to operator machines, subnets, NSGs, and backend pools. Never replace one name globally with the other.
-2. Subscription ID **and** subscription display name, Azure location, SQL backup storage account location (`general.value.bkpsalocation`), and target tenant if it matters for the selected subscription. Ask for the backup storage region separately; do not assume it matches the main location or inherit BR0's value. Confirm the subscription ID and display name belong together; do not inherit BR0's values.
+2. Subscription ID **and** subscription display name, Azure location, SQL backup storage account location (`general.value.bkpsalocation`), and target tenant if it matters for the selected subscription. Ask for the backup storage region separately; do not assume it matches the main location or inherit BR0's value. Use the subscription ID and display name supplied by the user; clarify any inconsistency without querying Azure. Do not inherit BR0's values.
 3. Whether to prepare shared and production resources only, or include stage. Ask for the stage instance name, network plan, and output files if stage is selected. BR0's `network.stage` is empty and is not a stage template.
-4. The output subfolder created in the first pass. Show the resolved absolute destination again before writing parameters, and ask before replacing files already present.
+4. The full output directory established in the first pass. Confirm that `deployment.output_directory` matches the selected destination. Show the resolved absolute destination again before writing parameters, and ask before replacing files already present.
 5. On **every run**, ask whether to use exactly the default machine list below or add or remove any nodes. If it changes, ask for additions, removals, role counts, and any nonstandard sizes, disks, availability zones, IPs, or post-deploy behavior. Show the final machine inventory for confirmation before generation.
 
 Default operator machines: `<operator>-apa01`, `apa02`, `bo01`, `bo02`, `rq01`, `rq02`, `rq03`.
