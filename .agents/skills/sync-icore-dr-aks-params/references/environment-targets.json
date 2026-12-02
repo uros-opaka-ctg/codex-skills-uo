@@ -1,0 +1,22 @@
+{
+  "SYS": {
+    "tenant_id": "639eb503-c624-46b9-ac32-59f2a1db93ae",
+    "subscription_id": "d65e537f-ec19-48e5-a50c-723d40f8a4b9",
+    "cluster_prefixes": ["k8sys21"]
+  },
+  "BAH": {
+    "tenant_id": "ce0812ee-6e13-4d76-ac30-ea0a7afe3010",
+    "subscription_id": "801b8553-6f8c-40e5-9aa8-08efdf1b40d7",
+    "cluster_prefixes": ["k8bahpr"]
+  },
+  "SEB": {
+    "tenant_id": "67d5ee8b-b9c4-433f-881f-046f19c94d00",
+    "subscription_id": "6698ecb8-3729-4a16-8530-0e897a8fc2ae",
+    "cluster_prefixes": ["k8sebpr"]
+  },
+  "LAT": {
+    "tenant_id": "f4d7dd0f-dd7b-4004-9d32-871cbc3252f4",
+    "subscription_id": "38ad69f2-5ca4-49ad-99e0-957321c55e46",
+    "cluster_prefixes": ["k8latpr"]
+  }
+}

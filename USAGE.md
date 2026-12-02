@@ -9,6 +9,7 @@ Replace `ABC` with your actual customer folder. The skill will ask for environme
 | Prepare input and Bicep parameters for a new iCore environment | `$new-icore-deployment-params` |
 | Compare production database/archive disk settings with Azure | `$sync-icore-production-disks` |
 | Compare all declared NetworkDefinition YAML settings with Azure | `$sync-icore-network-definition` |
+| Compare DR AKS parameters with a specified live cluster | `$sync-icore-dr-aks-params` |
 
 ## New iCore deployment parameters
 
@@ -102,6 +103,21 @@ For a folder-wide audit, provide the NetworkDefinition directory and the resourc
 After a report, select entries and direction, for example: "Prepare the YAML diff for the missing dbz3 subnet and db03 IPs in icarppr only; leave the other entries unchanged." Review that concrete diff before approving application. Azure changes need an explicit resource change plan and approval; read-only MCP access cannot execute them.
 
 [Full skill instructions](.agents/skills/sync-icore-network-definition/SKILL.md)
+
+## DR AKS parameter drift
+
+Checks all settings in the selected SYS, LAT, BAH or SEB JSONC file under `C:\GIT\ctg-infra-azure-bicep\iCore\DR_AKS` using Azure MCP. Tenant IDs, subscription IDs and discovery prefixes are saved in [environment-targets.json](.agents/skills/sync-icore-dr-aks-params/references/environment-targets.json). Name the environment; the skill discovers the actual AKS cluster and resource group without asking for these saved IDs again. If several clusters match, it asks which cluster to audit. Add mappings when new environments are introduced.
+
+```text
+$sync-icore-dr-aks-params
+Environment: SEB
+Audit all JSONC settings using the saved tenant/subscription mapping.
+Discover the AKS cluster through MCP and show results only; make no changes.
+```
+
+The skill checks node pools, versions, networking, API access, group authorization and the attached NSG. It asks about ambiguous pool/group mappings, autoscaled node counts and differences that may be intentional DR settings. After reviewing the diff, reply `Apply the SEB diff you just showed`. It verifies the local edit, then asks before continuing to another environment. Azure resources and Bicep templates are outside this skill's update scope.
+
+[Full skill instructions](.agents/skills/sync-icore-dr-aks-params/SKILL.md)
 
 ## Where to maintain the skills
 

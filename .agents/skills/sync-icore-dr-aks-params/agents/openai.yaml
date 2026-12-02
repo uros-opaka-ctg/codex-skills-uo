@@ -1,0 +1,4 @@
+interface:
+  display_name: "iCore DR AKS Parameter Drift"
+  short_description: "Audit AKS drift and review DR parameter changes"
+  default_prompt: "Use $sync-icore-dr-aks-params to audit all DR_AKS JSONC settings through Azure MCP using the selected environment's saved tenant/subscription mappings, discover its AKS cluster, and show results before any changes."
